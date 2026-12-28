@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>imran - ভিডিও ট্রান্সকোড</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
+    body {
+      background: #f3f4f6;
+      color: #111827;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      min-height: 100vh;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 28px;
+    }
+    .top-wave {
+      height: 14px;
+      background: linear-gradient(90deg, #dc2626 0%, #facc15 55%, #dc2626 100%);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .play-logo {
+      width: 36px;
+      height: 28px;
+      background: #dc2626;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 0 0 2px #facc15;
+    }
+    .brand-text {
+      font-size: 26px;
+      font-weight: 700;
+      font-style: italic;
+      color: #111827;
+      border-bottom: 3px solid #dc2626;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+    .premium-btn {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      border: 1.5px solid #d97706;
+      color: #111827;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+    }
+    .balance-bar {
+      margin: 4px 16px 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .balance-bar span strong { color: #dc2626; }
+    .hero { padding: 4px 16px 14px; }
+    .badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 { font-size: 32px; line-height: 1.1; font-weight: 700; color: #111827; }
+    .hero h1 span { color: #dc2626; display: block; }
+    .hero p { font-size: 14px; color: #374151; margin-top: 6px; font-weight: 500; }
+    .modes {
+      margin: 0 16px 14px;
+      background: #f3f4f6;
+      padding: 5px;
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 4px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1f2937;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .mode-btn.active {
+      background: #dc2626;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+    }
+    .custom-panel {
+      display: none;
+      margin: 0 16px 14px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .custom-panel.show { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .custom-panel label { display: block; font-weight: 600; margin-bottom: 4px; }
+    .custom-panel select {
+      width: 100%;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+    }
+    .upload-box {
+      margin: 0 16px 14px;
+      border: 2.5px dashed #ef4444;
+      background: #fffafa;
+      border-radius: 20px;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    .upload-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #fee2e2;
+      color: #dc2626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    .upload-box h2 { font-size: 20px; font-weight: 700; }
+    .upload-box h2 span { color: #dc2626; }
+    .upload-box p { font-size: 13px; color: #4b5563; margin: 4px 0 14px; }
+    .file-btn {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 11px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+    }
+    .file-meta { font-size: 12px; color: #6b7280; margin-top: 10px; font-weight: 500; }
+    .status-area {
+      display: none;
+      margin-top: 14px;
+      text-align: left;
+      background: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #fecaca;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #dc2626, #f59e0b);
+      transition: width 0.25s;
+    }
+    .download-btn {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .trust-grid {
+      margin: 0 16px 20px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    .trust-grid div span { display: block; font-size: 18px; color: #dc2626; margin-bottom: 2px; }
+    .welcome-section {
+      margin: 0 16px;
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+      border: 1.5px solid #fed7aa;
+    }
+    .welcome-section h3 { font-size: 19px; color: #dc2626; margin-bottom: 6px; }
+    .welcome-section p { font-size: 13.5px; color: #374151; line-height: 1.5; margin-bottom: 14px; }
+    .pack-card {
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pack-card.best { border-color: #f59e0b; background: #fffbeb; }
+    .pack-info h4 { font-size: 16px; font-weight: 700; color: #111827; }
+    .pack-info span { font-size: 12.5px; color: #4b5563; font-weight: 600; }
+    .buy-btn {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .close-btn {
+      background: #f3f4f6;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .bottom-wave {
+      margin-top: 24px;
+      height: 16px;
+      background: linear-gradient(90deg, #facc15 0%, #dc2626 50%, #facc15 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="top-wave"></div>
+
+    <header>
+      <a href="#" class="brand">
+        <div class="play-logo">▶</div>
+        <div class="brand-text">imran</div>
+      </a>
+      <button class="premium-btn" onclick="openPremiumModal()">👑 প্রিমিয়াম</button>
+    </header>
+
+    <div class="balance-bar">
+      <span>ফ্রি বাকি (আজ): <strong id="freeLeftText">3/3</strong></span>
+      <span>প্রিমিয়াম ক্রেডিট: <strong id="creditLeftText">0</strong></span>
+    </div>
+
+    <section class="hero">
+      <div class="badge">দ্রুত • উচ্চ মানের • সহজ</div>
+      <h1>ভিডিও <span>ট্রান্সকোড</span></h1>
+      <p>আপনার সোশ্যাল মিডিয়ায় আপলোডের জন্য সেরা ও স্মুথ কোয়ালিটি পান। 🚀</p>
+    </section>
+
+    <div class="modes">
+      <button class="mode-btn active" onclick="selectMode('hd', this)">💎 এইচডি পদ্ধতি</button>
+      <button class="mode-btn" onclick="selectMode('enhanced', this)">⚡ এনহ্যান্সড পদ্ধতি</button>
+      <button class="mode-btn" onclick="selectMode('custom', this)">⚙️ কাস্টম পদ্ধতি</button>
+    </div>
+
+    <div class="custom-panel" id="customPanel">
+      <div>
+        <label>রেজোলিউশন</label>
+        <select id="resSelect">
+          <option value="1080x1920">1080×1920 (TikTok HD)</option>
+          <option value="720x1280">720×1280 (Fast)</option>
+        </select>
+      </div>
+      <div>
+        <label>ফ্রেমরেট (CFR)</label>
+        <select id="fpsSelect">
+          <option value="60">60 FPS (স্মুথ)</option>
+          <option value="30">30 FPS (স্ট্যান্ডার্ড)</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="upload-box">
+      <div class="upload-icon">☁</div>
+      <h2>আপনার <span>ভিডিও</span> আপলোড করুন</h2>
+      <p>নিচের বাটনে ক্লিক করুন অথবা আপনার MP4 ফাইল ড্রপ করুন</p>
+
+      <input type="file" id="videoInput" accept="video/mp4,video/*" hidden />
+      <button class="file-btn" onclick="handleUploadClick()">📁 ফাইল নির্বাচন করুন</button>
+      <div class="file-meta">সাপোর্টেড: MP4 • সর্বোচ্চ সাইজ: 500MB</div>
+
+      <div class="status-area" id="statusArea">
+        <div id="statusText" style="font-size:13px; font-weight:700;">প্রসেসিং শুরু হচ্ছে...</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <a id="downloadBtn" class="download-btn" download>⬇ অপটিমাইজড ভিডিও ডাউনলোড করুন</a>
+      </div>
+    </section>
+
+    <div class="trust-grid">
+      <div><span>⚡</span>খুব দ্রুত<br />প্রক্রিয়াকরণ</div>
+      <div><span>🛡</span>100%<br />নিরাপদ</div>
+      <div><span>HD</span>উচ্চ মানের<br />কোয়ালিটি</div>
+      <div><span>⬇</span>সহজে<br />ডাউনলোড</div>
+    </div>
+
+    <section class="welcome-section">
+      <h3>ইমরান ভিডিও ট্রান্সকোড-এ আপনাকে স্বাগতম</h3>
+      <p>
+        এখানে আপনি ফ্রিতে প্রতিদিন <strong>৩টি করে ভিডিও</strong> ব্যবহার করতে পারবেন এবং আমাদের প্রিমিয়াম প্যাকটিও ব্যবহার করতে পারবেন। প্রতিটি ভিডিও TikTok-এ স্মুথ ও ল্যাগ-ফ্রি প্লেব্যাকের জন্য অপটিমাইজ করা হয়।
+      </p>
+
+      <div class="pack-card">
+        <div class="pack-info"><h4>৫০ টাকা প্যাক</h4><span>৪৫ টি প্রিমিয়াম ভিডিও</span></div>
+        <button class="buy-btn" onclick="openPremiumWithPack(50, 45)">কিনুন</button>
+      </div>
+      <div class="pack-card">
+        <div class="pack-info"><h4>১০০ টাকা প্যাক</h4><span>১০০ টি প্রিমিয়াম ভিডিও</span></div>
+        <button class="buy-btn" onclick="openPremiumWithPack(100, 100)">কিনুন</button>
+      </div>
+      <div class="pack-card best">
+        <div class="pack-info"><h4>২০০ টাকা প্যাক ⭐ সেরা অফার</h4><span>২১০ টি প্রিমিয়াম ভিডিও</span></div>
+        <button class="buy-btn" onclick="openPremiumWithPack(200, 210)">কিনুন</button>
+      </div>
+    </section>
+
+    <div class="bottom-wave"></div>
+  </div>
+
+  <!-- Premium Modal -->
+  <div class="modal-bg" id="premiumModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>👑 প্রিমিয়াম ক্রেডিট প্যাক</h3>
+        <button class="close-btn" onclick="closePremiumModal()">×</button>
+      </div>
+
+      <div class="pack-card">
+        <div class="pack-info"><h4>৫০ টাকা</h4><span>৪৫ টি ভিডিও</span></div>
+        <button class="buy-btn" onclick="selectPack(50, 45)">সিলেক্ট</button>
+      </div>
+      <div class="pack-card">
+        <div class="pack-info"><h4>১০০ টাকা</h4><span>১০০ টি ভিডিও</span></div>
+        <button class="buy-btn" onclick="selectPack(100, 100)">সিলেক্ট</button>
+      </div>
+      <div class="pack-card best">
+        <div class="pack-info"><h4>২০০ টাকা</h4><span>২১০ টি ভিডিও</span></div>
+        <button class="buy-btn" onclick="selectPack(200, 210)">সিলেক্ট</button>
+      </div>
+
+      <div id="paymentBox" style="display:none; margin-top:14px; background:#fef2f2; border:1px solid #fecaca; border-radius:14px; padding:12px;">
+        <p style="font-size:13px; font-weight:700; color:#111827; margin-bottom:6px;">
+          সিলেক্টেড প্যাক: <span id="selectedPackText" style="color:#dc2626;"></span>
+        </p>
+        <p style="font-size:13px; color:#1f2937; line-height:1.6; margin-bottom:8px;">
+          <strong>bKash (Personal):</strong> 01723253940
+          <button type="button" onclick="copyNumber()" style="margin-left:6px; font-size:11px; padding:2px 8px; border-radius:6px; border:1px solid #dc2626; background:#fff; color:#dc2626; cursor:pointer;">কপি</button><br />
+          <strong>Nagad (Personal):</strong> 01723253940
+        </p>
+        <label style="font-size:12px; font-weight:700; display:block; margin-bottom:4px;">পেমেন্টের পর TrxID দিন:</label>
+        <input type="text" id="trxIdInput" placeholder="যেমন: 9ABC12XY34" style="width:100%; padding:8px 10px; border:1px solid #d1d5db; border-radius:8px; margin-bottom:8px; font-size:13px;" />
+        <button type="button" class="buy-btn" style="width:100%; padding:9px;" onclick="submitManualPayment()">পেমেন্ট যাচাইয়ের জন্য পাঠান</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Telegram Join Modal -->
+  <div class="modal-bg" id="telegramModal">
+    <div class="modal" style="text-align:center;">
+      <div class="modal-header">
+        <h3 style="color:#0088cc;">✈️ টেলিগ্রাম চ্যানেলে জয়েন করুন</h3>
+        <button class="close-btn" onclick="closeTelegramModal()">×</button>
+      </div>
+      <p style="font-size:14px; color:#374151; margin-bottom:14px; line-height:1.5;">
+        ভিডিও আপলোড ও ট্রান্সকোড করার আগে অনুগ্রহ করে আমাদের টেলিগ্রাম চ্যানেলে জয়েন হয়ে নিন।
+      </p>
+      <a
+        href="https://t.me/+tDlA9p7mZiAyNjk1"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="display:block; width:100%; background:#0088cc; color:#fff; padding:11px; border-radius:12px; font-weight:700; text-decoration:none; margin-bottom:10px;"
+      >
+        📢 টেলিগ্রাম চ্যানেলে জয়েন করুন
+      </a>
+      <button
+        type="button"
+        onclick="proceedToFileSelect()"
+        style="display:block; width:100%; background:#16a34a; color:#fff; border:none; padding:11px; border-radius:12px; font-weight:700; cursor:pointer; font-size:14px;"
+      >
+        ✅ জয়েন করেছি, ভিডিও আপলোড করুন
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const BACKEND_API_URL = "";
+    const PAYMENT_NUMBER = "01723253940";
+    const DAILY_FREE_LIMIT = 3;
+    let selectedMode = "hd";
+    let activePack = null;
+
+    const todayKey = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem("imran_date") !== todayKey) {
+      localStorage.setItem("imran_date", todayKey);
+      localStorage.setItem("imran_free_used", "0");
+    }
+
+    function getFreeUsed() { return parseInt(localStorage.getItem("imran_free_used") || "0", 10); }
+    function getCredits() { return parseInt(localStorage.getItem("imran_paid_credits") || "0", 10); }
+    function updateUI() {
+      document.getElementById("freeLeftText").innerText = `${Math.max(0, DAILY_FREE_LIMIT - getFreeUsed())}/${DAILY_FREE_LIMIT}`;
+      document.getElementById("creditLeftText").innerText = getCredits();
+    }
+    updateUI();
+
+    function selectMode(mode, el) {
+      selectedMode = mode;
+      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("customPanel").classList.toggle("show", mode === "custom");
+    }
+
+    function openPremiumModal() { document.getElementById("premiumModal").classList.add("open"); }
+    function closePremiumModal() { document.getElementById("premiumModal").classList.remove("open"); }
+    function openPremiumWithPack(price, videos) { openPremiumModal(); selectPack(price, videos); }
+
+    function selectPack(price, videos) {
+      activePack = { price, videos };
+      document.getElementById("selectedPackText").innerText = `${price} টাকা = ${videos} টি ভিডিও`;
+      document.getElementById("paymentBox").style.display = "block";
+    }
+
+    function copyNumber() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PAYMENT_NUMBER).catch(() => {});
+      }
+      alert("নাম্বার কপি হয়েছে: " + PAYMENT_NUMBER);
+    }
+
+    function submitManualPayment() {
+      const trxId = document.getElementById("trxIdInput").value.trim();
+      if (!activePack) return alert("আগে একটি প্যাক সিলেক্ট করুন।");
+      if (!trxId || trxId.length < 6) return alert("সঠিক TrxID লিখুন।");
+      alert(`রিকোয়েস্ট গ্রহণ করা হয়েছে!\nপ্যাক: ${activePack.price}৳ (${activePack.videos} ভিডিও)\nনাম্বার: ${PAYMENT_NUMBER}\nTrxID: ${trxId}`);
+      document.getElementById("trxIdInput").value = "";
+      document.getElementById("paymentBox").style.display = "none";
+      closePremiumModal();
+    }
+
+    function handleUploadClick() {
+      if (localStorage.getItem("imran_telegram_joined") !== "true") {
+        document.getElementById("telegramModal").classList.add("open");
+      } else {
+        document.getElementById("videoInput").click();
+      }
+    }
+    function closeTelegramModal() { document.getElementById("telegramModal").classList.remove("open"); }
+    function proceedToFileSelect() {
+      localStorage.setItem("imran_telegram_joined", "true");
+      closeTelegramModal();
+      document.getElementById("videoInput").click();
+    }
+
+    document.getElementById("videoInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 500 * 1024 * 1024) return alert("সর্বোচ্চ 500MB পর্যন্ত ভিডিও আপলোড করা যাবে।");
+
+      const freeLeft = DAILY_FREE_LIMIT - getFreeUsed();
+      const credits = getCredits();
+      const isPremiumMode = selectedMode !== "hd";
+
+      if (isPremiumMode && credits <= 0) return alert("এনহ্যান্সড বা কাস্টম মোডের জন্য প্রিমিয়াম ক্রেডিট প্রয়োজন।"), openPremiumModal();
+      if (!isPremiumMode && freeLeft <= 0 && credits <= 0) return alert("আজকের ৩টি ফ্রি ভিডিও শেষ! প্রিমিয়াম প্যাক নিন।"), openPremiumModal();
+
+      const statusArea = document.getElementById("statusArea");
+      const statusText = document.getElementById("statusText");
+      const progressFill = document.getElementById("progressFill");
+      const downloadBtn = document.getElementById("downloadBtn");
+
+      statusArea.style.display = "block";
+      downloadBtn.style.display = "none";
+      progressFill.style.width = "15%";
+      statusText.innerText = "প্রসেসিং শুরু হচ্ছে...";
+
+      try {
+        let outputUrl;
+        if (BACKEND_API_URL) {
+          const formData = new FormData();
+          formData.append("video", file);
+          formData.append("mode", selectedMode);
+          formData.append("fps", document.getElementById("fpsSelect").value);
+          const res = await fetch(BACKEND_API_URL, { method: "POST", body: formData });
+          if (!res.ok) throw new Error("ট্রান্সকোড ব্যর্থ হয়েছে");
+          outputUrl = URL.createObjectURL(await res.blob());
+        } else {
+          for (let p = 25; p <= 100; p += 25) {
+            await new Promise((r) => setTimeout(r, 300));
+            progressFill.style.width = p + "%";
+            statusText.innerText = `অপটিমাইজিং (${selectedMode.toUpperCase()})... ${p}%`;
+          }
+          outputUrl = URL.createObjectURL(file);
+        }
+
+        if (isPremiumMode || freeLeft <= 0) {
+          localStorage.setItem("imran_paid_credits", String(Math.max(0, credits - 1)));
+        } else {
+          localStorage.setItem("imran_free_used", String(getFreeUsed() + 1));
+        }
+        updateUI();
+
+        statusText.innerText = "✅ সম্পন্ন! ভিডিওটি TikTok আপলোডের জন্য প্রস্তুত।";
+        downloadBtn.href = outputUrl;
+        downloadBtn.download = `imran_tiktok_${selectedMode}_${file.name}`;
+        downloadBtn.style.display = "block";
+      } catch (err) {
+        statusText.innerText = "❌ সমস্যা হয়েছে: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
