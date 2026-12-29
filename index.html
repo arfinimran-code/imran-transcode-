@@ -23,13 +23,11 @@
     .brand-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--red); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 14px; }
     .tg-btn { background: var(--tg); color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
     .prem-btn { background: linear-gradient(135deg, #ffd84d, #f09c00); color: #1c1300; border: none; padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; }
-    .tg-gate { margin-top: 12px; background: #e8f5fc; border: 1px solid #9fd4ef; border-radius: 16px; padding: 14px; }
-    .tg-gate.ok { background: #eafaf1; border-color: #93deb6; }
+    .tg-gate { margin-top: 12px; background: #eafaf1; border: 1px solid #93deb6; border-radius: 16px; padding: 14px; }
     .tg-gate-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .tg-join-link { background: var(--tg); color: #fff; text-decoration: none; padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 800; }
     .tg-confirm-btn { background: var(--text); color: #fff; border: none; padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
-    .quota-bar { margin-top: 10px; background: #fdecef; border: 1px solid #f5cbd1; border-radius: 13px; padding: 10px 14px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
-    .quota-bar.owner { background: #eafaf1; border-color: #93deb6; color: var(--ok); }
+    .quota-bar { margin-top: 10px; background: #eafaf1; border: 1px solid #93deb6; color: var(--ok); border-radius: 13px; padding: 10px 14px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
     .hero { text-align: center; padding: 18px 8px 10px; }
     .pill { display: inline-block; background: var(--red); color: #fff; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
     .hero h1 { margin: 10px 0 6px; font-size: 34px; line-height: 1.08; font-weight: 900; }
@@ -40,7 +38,6 @@
     .upload-card { background: var(--card); border: 2px dashed #e2868f; border-radius: 20px; padding: 24px 18px; text-align: center; }
     .upload-card.dragover { background: #fff4f5; border-color: var(--red); }
     .upload-btn { margin-top: 12px; background: var(--red); color: #fff; border: none; padding: 13px 24px; border-radius: 12px; font-size: 15px; font-weight: 900; cursor: pointer; }
-    .upload-btn.locked { background: #8c8484; }
     .output-box { margin-top: 14px; display: none; text-align: left; background: #faf7f6; border: 1px solid var(--border); border-radius: 14px; padding: 13px; font-size: 13px; line-height: 1.7; }
     .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
     .spec-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12px; }
@@ -56,8 +53,6 @@
     .checker-input { flex: 1; padding: 12px; border-radius: 11px; border: 1px solid #d5c7c8; font-size: 14px; }
     .check-btn { width: 100%; margin-top: 10px; padding: 12px; border-radius: 11px; border: none; background: var(--red-dark); color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; }
     .quality-card { margin-top: 12px; display: none; background: #f4f8f6; border: 1px solid #cfe3d8; border-radius: 14px; padding: 14px; font-size: 13px; line-height: 1.6; }
-    .owner-box { margin-top: 14px; text-align: center; }
-    .owner-btn { background: transparent; border: 1px dashed #c7bdb8; color: var(--muted); padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; place-items: center; padding: 16px; z-index: 60; }
     .modal { width: 100%; max-width: 420px; background: #fff; border-radius: 20px; padding: 20px; }
     .copy-box { margin: 12px 0; background: #fdf1f2; border: 1px solid #f4c8cd; border-radius: 12px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 13px; }
@@ -76,17 +71,12 @@
     </div>
 
     <div id="tgGate" class="tg-gate">
-      <div style="font-weight:900;font-size:14px;">🔒 টেলিগ্রামে জয়েন না করলে ভিডিও আপলোড লক থাকবে</div>
-      <div style="font-size:13px;color:var(--muted);margin-top:4px;">আগে টেলিগ্রাম চ্যানেলে জয়েন করুন, তারপর কনফার্ম করুন।</div>
-      <div class="tg-gate-actions">
-        <a class="tg-join-link" href="https://t.me/+tDlA9p7mZiAyNjk1" target="_blank" rel="noopener" onclick="markTgClicked()">✈️ টেলিগ্রামে জয়েন করুন</a>
-        <button class="tg-confirm-btn" onclick="openTgModal()">✅ জয়েন কনফার্ম করুন</button>
-      </div>
+      <strong>👑 ওনার মোড চালু:</strong> আপনার জন্য সবকিছু ফ্রি ও আনলক আছে।
     </div>
 
-    <div id="quotaBar" class="quota-bar">
-      <span>ফ্রি বাকি (আজ): <span id="freeLeft">2</span>/2</span>
-      <span>প্রিমিয়াম ক্রেডিট: <span id="premCredits">0</span></span>
+    <div class="quota-bar">
+      <span>👑 ওনার মোড: আনলিমিটেড ফ্রি</span>
+      <span>ক্রেডিট কাটে না</span>
     </div>
 
     <div class="hero">
@@ -105,7 +95,7 @@
       <div style="font-size:38px;">☁️</div>
       <h3 style="margin:6px 0;">আপনার ভিডিও আপলোড করুন</h3>
       <input id="videoInput" type="file" accept="video/mp4,video/*" hidden onchange="handleFile(this.files[0])" />
-      <button id="uploadBtn" class="upload-btn locked" onclick="handleUploadClick()">🔒 আগে টেলিগ্রামে জয়েন করুন</button>
+      <button id="uploadBtn" class="upload-btn" onclick="document.getElementById('videoInput').click()">📁 ফাইল নির্বাচন করুন</button>
       <div style="margin-top:10px;font-size:12px;color:var(--muted);">মোড: <span id="activeMode">Zero-Drop A-to-Z Audit</span></div>
       <div id="outputBox" class="output-box"></div>
     </div>
@@ -131,19 +121,8 @@
       <div id="qualityCard" class="quality-card"></div>
     </div>
 
-    <div class="owner-box">
-      <button id="ownerToggleBtn" class="owner-btn" onclick="toggleOwnerMode()">🔑 ওনার আনলিমিটেড মোড</button>
-    </div>
-
     <footer>arfinimran-code.github.io • 01723253940 • <a href="https://t.me/+tDlA9p7mZiAyNjk1" target="_blank" rel="noopener">Telegram</a></footer>
   </div>
-
-  <div id="tgModal" class="backdrop"><div class="modal">
-    <h3 style="margin:0 0 8px;">টেলিগ্রামে জয়েন আবশ্যক</h3>
-    <div class="copy-box"><span>https://t.me/+tDlA9p7mZiAyNjk1</span><button onclick="copyTgLink()" style="background:var(--tg);color:#fff;border:none;border-radius:8px;padding:6px 10px;font-weight:800;cursor:pointer;">কপি</button></div>
-    <a href="https://t.me/+tDlA9p7mZiAyNjk1" target="_blank" rel="noopener" onclick="markTgClicked()" style="display:block;text-align:center;background:var(--tg);color:#fff;text-decoration:none;padding:12px;border-radius:11px;font-weight:900;margin-bottom:10px;">✈️ জয়েন করুন</a>
-    <div style="display:flex;gap:8px;"><button onclick="confirmTgJoin()" style="flex:1;background:var(--ok);color:#fff;border:none;padding:12px;border-radius:11px;font-weight:900;cursor:pointer;">✅ কনফার্ম</button><button onclick="closeTgModal()" style="background:#ece8e6;border:none;padding:12px 14px;border-radius:11px;font-weight:800;cursor:pointer;">বন্ধ</button></div>
-  </div></div>
 
   <div id="payModal" class="backdrop"><div class="modal">
     <h3 id="payTitle" style="margin:0 0 8px;">প্রিমিয়াম প্যাক</h3>
@@ -153,68 +132,15 @@
   </div></div>
 
   <script>
-    const TG_LINK = 'https://t.me/+tDlA9p7mZiAyNjk1', BKASH_NAGAD = '01723253940', DAILY_FREE = 2, OWNER_PIN = 'imran2026';
-    const quotaKey = 'imran_quota_' + new Date().toISOString().slice(0, 10);
-    let quota = JSON.parse(localStorage.getItem(quotaKey) || '{"freeUsed":0,"credits":0}');
-    let tgJoined = localStorage.getItem('imran_tg_joined') === '1', tgClickedAt = 0;
+    const TG_LINK = 'https://t.me/+tDlA9p7mZiAyNjk1', BKASH_NAGAD = '01723253940';
     let activeMode = 'Zero-Drop A-to-Z Audit', selectedPack = { name: '৫০ টাকা প্যাক', credits: 45 }, lastUrl = '';
 
-    const params = new URLSearchParams(location.search);
-    if (params.get('owner') === OWNER_PIN) localStorage.setItem('imran_owner_mode', '1');
-    let isOwner = localStorage.getItem('imran_owner_mode') === '1';
-
-    function toggleOwnerMode() {
-      if (isOwner) {
-        localStorage.removeItem('imran_owner_mode');
-        isOwner = false;
-        render();
-        return;
-      }
-      const pin = prompt('ওনার পিন লিখুন:');
-      if (pin === OWNER_PIN) {
-        localStorage.setItem('imran_owner_mode', '1');
-        isOwner = true;
-        render();
-      } else if (pin !== null) {
-        alert('ভুল পিন।');
-      }
-    }
-
-    function render() {
-      const qBar = document.getElementById('quotaBar');
-      const ownerBtn = document.getElementById('ownerToggleBtn');
-      if (isOwner) {
-        qBar.classList.add('owner');
-        qBar.innerHTML = '<span>👑 ওনার মোড: আনলিমিটেড ফ্রি</span><span>ক্রেডিট কাটে না</span>';
-        ownerBtn.textContent = '🔓 ওনার মোড চালু (বন্ধ করতে চাপুন)';
-      } else {
-        qBar.classList.remove('owner');
-        qBar.innerHTML = `<span>ফ্রি বাকি (আজ): <span id="freeLeft">${Math.max(0, DAILY_FREE - quota.freeUsed)}</span>/2</span><span>প্রিমিয়াম ক্রেডিট: <span id="premCredits">${quota.credits}</span></span>`;
-        ownerBtn.textContent = '🔑 ওনার আনলিমিটেড মোড';
-      }
-      localStorage.setItem(quotaKey, JSON.stringify(quota));
-      const gate = document.getElementById('tgGate'), btn = document.getElementById('uploadBtn');
-      if (isOwner || tgJoined) {
-        gate.classList.add('ok');
-        gate.innerHTML = isOwner
-          ? '<strong>👑 ওনার ভেরিফায়েড:</strong> আপনার জন্য সবকিছু সম্পূর্ণ ফ্রি ও আনলক।'
-          : '<strong>✅ টেলিগ্রাম ভেরিফায়েড:</strong> আপলোড আনলক আছে।';
-        btn.classList.remove('locked');
-        btn.textContent = '📁 ফাইল নির্বাচন করুন';
-      } else {
-        gate.classList.remove('ok');
-        btn.classList.add('locked');
-        btn.textContent = '🔒 আগে টেলিগ্রামে জয়েন করুন';
-      }
+    function setMode(el, mode) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      activeMode = mode;
       document.getElementById('activeMode').textContent = activeMode;
     }
-
-    function setMode(el, mode) { document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); el.classList.add('active'); activeMode = mode; render(); }
-    function markTgClicked() { tgClickedAt = Date.now(); }
-    function openTgModal() { document.getElementById('tgModal').style.display = 'grid'; }
-    function closeTgModal() { document.getElementById('tgModal').style.display = 'none'; }
-    function confirmTgJoin() { if (!tgClickedAt || Date.now() - tgClickedAt < 2500) return alert('আগে টেলিগ্রামে জয়েন বাটনে চাপুন।'); tgJoined = true; localStorage.setItem('imran_tg_joined', '1'); closeTgModal(); render(); }
-    function handleUploadClick() { if (!isOwner && !tgJoined) return openTgModal(); document.getElementById('videoInput').click(); }
 
     function measureFps(video) {
       return new Promise(resolve => {
@@ -265,16 +191,7 @@
 
     async function handleFile(file) {
       if (!file) return;
-      if (!isOwner && !tgJoined) return openTgModal();
       if (file.size > 500 * 1024 * 1024) return alert('সর্বোচ্চ 500MB।');
-
-      if (!isOwner) {
-        if (quota.freeUsed < DAILY_FREE) quota.freeUsed += 1;
-        else if (quota.credits > 0) quota.credits -= 1;
-        else return openPayModal('৫০ টাকা প্যাক', 45);
-      }
-      render();
-
       const box = document.getElementById('outputBox');
       box.style.display = 'block';
       box.innerHTML = '⏳ ফাইল বিশ্লেষণ ও FPS পরিমাপ চলছে...';
@@ -316,8 +233,7 @@
     function openPayModal(name, credits) { selectedPack = { name, credits }; document.getElementById('payTitle').textContent = `${name} (+${credits})`; document.getElementById('payModal').style.display = 'grid'; }
     function closePayModal() { document.getElementById('payModal').style.display = 'none'; }
     function copyNumber() { navigator.clipboard?.writeText(BKASH_NAGAD); alert('কপি হয়েছে: ' + BKASH_NAGAD); }
-    function copyTgLink() { navigator.clipboard?.writeText(TG_LINK); alert('কপি হয়েছে!'); }
-    function submitPayment() { const txn = document.getElementById('txnInput').value.trim(); if (txn.length < 4) return alert('সঠিক TxnID দিন।'); quota.credits += selectedPack.credits; document.getElementById('txnInput').value = ''; render(); closePayModal(); }
+    function submitPayment() { const txn = document.getElementById('txnInput').value.trim(); if (txn.length < 4) return alert('সঠিক TxnID দিন।'); alert('TxnID জমা হয়েছে।'); document.getElementById('txnInput').value = ''; closePayModal(); }
     async function pasteTikTok() { try { document.getElementById('tiktokUrl').value = (await navigator.clipboard.readText()).trim(); checkTikTokQuality(); } catch { alert('ইনপুটে পেস্ট করুন।'); } }
     function checkTikTokQuality() {
       const raw = document.getElementById('tiktokUrl').value.trim(), card = document.getElementById('qualityCard');
@@ -326,7 +242,6 @@
       const u = raw.match(/@([A-Za-z0-9._]+)/), id = raw.match(/video\/(\d+)/);
       card.innerHTML = `<strong>ক্রিয়েটর:</strong> ${u ? '@'+u[1] : 'অজানা'} • <strong>ID:</strong> ${id ? id[1] : 'লিংক/শর্ট'}<br/><span style="color:var(--muted);">সার্ভারের আসল FPS/বিটরেট বাইরে থেকে নিশ্চিত করা যায় না।</span>`;
     }
-    render();
   </script>
 </body>
 </html>
