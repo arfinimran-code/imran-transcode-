@@ -29,6 +29,7 @@
     .tg-join-link { background: var(--tg); color: #fff; text-decoration: none; padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 800; }
     .tg-confirm-btn { background: var(--text); color: #fff; border: none; padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
     .quota-bar { margin-top: 10px; background: #fdecef; border: 1px solid #f5cbd1; border-radius: 13px; padding: 10px 14px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
+    .quota-bar.owner { background: #eafaf1; border-color: #93deb6; color: var(--ok); }
     .hero { text-align: center; padding: 18px 8px 10px; }
     .pill { display: inline-block; background: var(--red); color: #fff; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
     .hero h1 { margin: 10px 0 6px; font-size: 34px; line-height: 1.08; font-weight: 900; }
@@ -55,6 +56,8 @@
     .checker-input { flex: 1; padding: 12px; border-radius: 11px; border: 1px solid #d5c7c8; font-size: 14px; }
     .check-btn { width: 100%; margin-top: 10px; padding: 12px; border-radius: 11px; border: none; background: var(--red-dark); color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; }
     .quality-card { margin-top: 12px; display: none; background: #f4f8f6; border: 1px solid #cfe3d8; border-radius: 14px; padding: 14px; font-size: 13px; line-height: 1.6; }
+    .owner-box { margin-top: 14px; text-align: center; }
+    .owner-btn { background: transparent; border: 1px dashed #c7bdb8; color: var(--muted); padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; place-items: center; padding: 16px; z-index: 60; }
     .modal { width: 100%; max-width: 420px; background: #fff; border-radius: 20px; padding: 20px; }
     .copy-box { margin: 12px 0; background: #fdf1f2; border: 1px solid #f4c8cd; border-radius: 12px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 13px; }
@@ -81,7 +84,7 @@
       </div>
     </div>
 
-    <div class="quota-bar">
+    <div id="quotaBar" class="quota-bar">
       <span>ফ্রি বাকি (আজ): <span id="freeLeft">2</span>/2</span>
       <span>প্রিমিয়াম ক্রেডিট: <span id="premCredits">0</span></span>
     </div>
@@ -128,6 +131,10 @@
       <div id="qualityCard" class="quality-card"></div>
     </div>
 
+    <div class="owner-box">
+      <button id="ownerToggleBtn" class="owner-btn" onclick="toggleOwnerMode()">🔑 ওনার আনলিমিটেড মোড</button>
+    </div>
+
     <footer>arfinimran-code.github.io • 01723253940 • <a href="https://t.me/+tDlA9p7mZiAyNjk1" target="_blank" rel="noopener">Telegram</a></footer>
   </div>
 
@@ -146,27 +153,68 @@
   </div></div>
 
   <script>
-    const TG_LINK = 'https://t.me/+tDlA9p7mZiAyNjk1', BKASH_NAGAD = '01723253940', DAILY_FREE = 2;
+    const TG_LINK = 'https://t.me/+tDlA9p7mZiAyNjk1', BKASH_NAGAD = '01723253940', DAILY_FREE = 2, OWNER_PIN = 'imran2026';
     const quotaKey = 'imran_quota_' + new Date().toISOString().slice(0, 10);
     let quota = JSON.parse(localStorage.getItem(quotaKey) || '{"freeUsed":0,"credits":0}');
     let tgJoined = localStorage.getItem('imran_tg_joined') === '1', tgClickedAt = 0;
     let activeMode = 'Zero-Drop A-to-Z Audit', selectedPack = { name: '৫০ টাকা প্যাক', credits: 45 }, lastUrl = '';
 
+    const params = new URLSearchParams(location.search);
+    if (params.get('owner') === OWNER_PIN) localStorage.setItem('imran_owner_mode', '1');
+    let isOwner = localStorage.getItem('imran_owner_mode') === '1';
+
+    function toggleOwnerMode() {
+      if (isOwner) {
+        localStorage.removeItem('imran_owner_mode');
+        isOwner = false;
+        render();
+        return;
+      }
+      const pin = prompt('ওনার পিন লিখুন:');
+      if (pin === OWNER_PIN) {
+        localStorage.setItem('imran_owner_mode', '1');
+        isOwner = true;
+        render();
+      } else if (pin !== null) {
+        alert('ভুল পিন।');
+      }
+    }
+
     function render() {
-      document.getElementById('freeLeft').textContent = Math.max(0, DAILY_FREE - quota.freeUsed);
-      document.getElementById('premCredits').textContent = quota.credits;
+      const qBar = document.getElementById('quotaBar');
+      const ownerBtn = document.getElementById('ownerToggleBtn');
+      if (isOwner) {
+        qBar.classList.add('owner');
+        qBar.innerHTML = '<span>👑 ওনার মোড: আনলিমিটেড ফ্রি</span><span>ক্রেডিট কাটে না</span>';
+        ownerBtn.textContent = '🔓 ওনার মোড চালু (বন্ধ করতে চাপুন)';
+      } else {
+        qBar.classList.remove('owner');
+        qBar.innerHTML = `<span>ফ্রি বাকি (আজ): <span id="freeLeft">${Math.max(0, DAILY_FREE - quota.freeUsed)}</span>/2</span><span>প্রিমিয়াম ক্রেডিট: <span id="premCredits">${quota.credits}</span></span>`;
+        ownerBtn.textContent = '🔑 ওনার আনলিমিটেড মোড';
+      }
       localStorage.setItem(quotaKey, JSON.stringify(quota));
       const gate = document.getElementById('tgGate'), btn = document.getElementById('uploadBtn');
-      if (tgJoined) { gate.classList.add('ok'); gate.innerHTML = '<strong>✅ টেলিগ্রাম ভেরিফায়েড:</strong> আপলোড আনলক আছে।'; btn.classList.remove('locked'); btn.textContent = '📁 ফাইল নির্বাচন করুন'; }
-      else { gate.classList.remove('ok'); btn.classList.add('locked'); btn.textContent = '🔒 আগে টেলিগ্রামে জয়েন করুন'; }
+      if (isOwner || tgJoined) {
+        gate.classList.add('ok');
+        gate.innerHTML = isOwner
+          ? '<strong>👑 ওনার ভেরিফায়েড:</strong> আপনার জন্য সবকিছু সম্পূর্ণ ফ্রি ও আনলক।'
+          : '<strong>✅ টেলিগ্রাম ভেরিফায়েড:</strong> আপলোড আনলক আছে।';
+        btn.classList.remove('locked');
+        btn.textContent = '📁 ফাইল নির্বাচন করুন';
+      } else {
+        gate.classList.remove('ok');
+        btn.classList.add('locked');
+        btn.textContent = '🔒 আগে টেলিগ্রামে জয়েন করুন';
+      }
       document.getElementById('activeMode').textContent = activeMode;
     }
+
     function setMode(el, mode) { document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); el.classList.add('active'); activeMode = mode; render(); }
     function markTgClicked() { tgClickedAt = Date.now(); }
     function openTgModal() { document.getElementById('tgModal').style.display = 'grid'; }
     function closeTgModal() { document.getElementById('tgModal').style.display = 'none'; }
     function confirmTgJoin() { if (!tgClickedAt || Date.now() - tgClickedAt < 2500) return alert('আগে টেলিগ্রামে জয়েন বাটনে চাপুন।'); tgJoined = true; localStorage.setItem('imran_tg_joined', '1'); closeTgModal(); render(); }
-    function handleUploadClick() { if (!tgJoined) return openTgModal(); document.getElementById('videoInput').click(); }
+    function handleUploadClick() { if (!isOwner && !tgJoined) return openTgModal(); document.getElementById('videoInput').click(); }
 
     function measureFps(video) {
       return new Promise(resolve => {
@@ -217,11 +265,14 @@
 
     async function handleFile(file) {
       if (!file) return;
-      if (!tgJoined) return openTgModal();
+      if (!isOwner && !tgJoined) return openTgModal();
       if (file.size > 500 * 1024 * 1024) return alert('সর্বোচ্চ 500MB।');
-      if (quota.freeUsed < DAILY_FREE) quota.freeUsed += 1;
-      else if (quota.credits > 0) quota.credits -= 1;
-      else return openPayModal('৫০ টাকা প্যাক', 45);
+
+      if (!isOwner) {
+        if (quota.freeUsed < DAILY_FREE) quota.freeUsed += 1;
+        else if (quota.credits > 0) quota.credits -= 1;
+        else return openPayModal('৫০ টাকা প্যাক', 45);
+      }
       render();
 
       const box = document.getElementById('outputBox');
