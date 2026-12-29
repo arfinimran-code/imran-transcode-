@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>imran - ভিডিও ট্রান্সকোড</title>
+  <title>imran - ভিডিও ট্রান্সকোড (Owner Mode)</title>
   <style>
     :root {
       --bg: #f6f4f3; --card: #ffffff; --soft: #fff9f2; --red: #d9232e;
@@ -22,11 +22,8 @@
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; font-style: italic; }
     .brand-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--red); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 14px; }
     .tg-btn { background: var(--tg); color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
-    .prem-btn { background: linear-gradient(135deg, #ffd84d, #f09c00); color: #1c1300; border: none; padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; }
-    .tg-gate { margin-top: 12px; background: #eafaf1; border: 1px solid #93deb6; border-radius: 16px; padding: 14px; }
-    .tg-gate-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .tg-join-link { background: var(--tg); color: #fff; text-decoration: none; padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 800; }
-    .tg-confirm-btn { background: var(--text); color: #fff; border: none; padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .owner-badge { background: linear-gradient(135deg, #ffd84d, #f09c00); color: #1c1300; border: none; padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 900; }
+    .owner-gate { margin-top: 12px; background: #eafaf1; border: 1px solid #93deb6; border-radius: 16px; padding: 14px; font-size: 14px; }
     .quota-bar { margin-top: 10px; background: #eafaf1; border: 1px solid #93deb6; color: var(--ok); border-radius: 13px; padding: 10px 14px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
     .hero { text-align: center; padding: 18px 8px 10px; }
     .pill { display: inline-block; background: var(--red); color: #fff; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
@@ -48,14 +45,11 @@
     .pay-strip { margin-top: 10px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
     .pack { margin-top: 10px; background: #fff; border: 1px solid #ece3da; border-radius: 15px; padding: 14px; display: flex; justify-content: space-between; align-items: center; }
     .pack.vip { border: 2px solid var(--gold); background: var(--gold-soft); }
-    .buy-btn { background: var(--red); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 900; cursor: pointer; }
+    .free-tag { background: var(--ok); color: #fff; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 900; }
     .checker-row { display: flex; gap: 8px; margin-top: 12px; }
     .checker-input { flex: 1; padding: 12px; border-radius: 11px; border: 1px solid #d5c7c8; font-size: 14px; }
     .check-btn { width: 100%; margin-top: 10px; padding: 12px; border-radius: 11px; border: none; background: var(--red-dark); color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; }
     .quality-card { margin-top: 12px; display: none; background: #f4f8f6; border: 1px solid #cfe3d8; border-radius: 14px; padding: 14px; font-size: 13px; line-height: 1.6; }
-    .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; place-items: center; padding: 16px; z-index: 60; }
-    .modal { width: 100%; max-width: 420px; background: #fff; border-radius: 20px; padding: 20px; }
-    .copy-box { margin: 12px 0; background: #fdf1f2; border: 1px solid #f4c8cd; border-radius: 12px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 13px; }
     footer { text-align: center; color: var(--muted); font-size: 12px; padding: 22px 8px; line-height: 1.8; }
   </style>
 </head>
@@ -64,25 +58,25 @@
   <div class="wrap">
     <div class="header">
       <div class="brand"><span class="brand-icon">▶</span> imran</div>
-      <div style="display:flex;gap:6px;">
+      <div style="display:flex;gap:6px;align-items:center;">
         <a class="tg-btn" href="https://t.me/+tDlA9p7mZiAyNjk1" target="_blank" rel="noopener">Telegram</a>
-        <button class="prem-btn" onclick="openPayModal('৫০ টাকা প্যাক', 45)">👑 প্রিমিয়াম</button>
+        <span class="owner-badge">👑 OWNER FREE</span>
       </div>
     </div>
 
-    <div id="tgGate" class="tg-gate">
-      <strong>👑 ওনার মোড চালু:</strong> আপনার জন্য সবকিছু ফ্রি ও আনলক আছে।
+    <div class="owner-gate">
+      <strong>👑 ওনার মোড সক্রিয়:</strong> আপনার জন্য কোনো ক্রেডিট, লক বা পেমেন্ট পপআপ নেই।
     </div>
 
     <div class="quota-bar">
-      <span>👑 ওনার মোড: আনলিমিটেড ফ্রি</span>
-      <span>ক্রেডিট কাটে না</span>
+      <span>ফ্রি বাকি: ∞ (আনলিমিটেড)</span>
+      <span>পেমেন্ট: অফ (Owner Mode)</span>
     </div>
 
     <div class="hero">
-      <span class="pill">A-to-Z Audit • No Reencode</span>
+      <span class="pill">A-to-Z Audit • Zero Reencode</span>
       <h1>ভিডিও<br/>ট্রান্সকোড</h1>
-      <p>মূল ফাইল রিকোড না করে অডিট ও Studio প্রি-ফ্লাইট যাচাই (সার্ভার কম্প্রেশন নিয়ন্ত্রণের বাইরে)।</p>
+      <p>মূল ফাইল রিকোড না করে অডিট ও Studio প্রি-ফ্লাইট রিপোর্ট।</p>
     </div>
 
     <div class="tabs">
@@ -101,14 +95,14 @@
     </div>
 
     <div class="pricing-card">
-      <h2 style="margin:0 0 6px;font-size:20px;color:var(--red-dark);">প্রিমিয়াম প্যাক</h2>
+      <h2 style="margin:0 0 6px;font-size:20px;color:var(--red-dark);">প্যাক তথ্য (Owner Free)</h2>
       <div class="pay-strip">
-        <span>bKash / Nagad (Send Money): 01723253940</span>
+        <span>bKash / Nagad: 01723253940</span>
         <button onclick="copyNumber()" style="background:var(--red);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer;">কপি</button>
       </div>
-      <div class="pack"><div><strong>৫০ টাকা প্যাক</strong><br/><small style="color:var(--muted);">৪৫ টি ভিডিও</small></div><button class="buy-btn" onclick="openPayModal('৫০ টাকা প্যাক', 45)">কিনুন</button></div>
-      <div class="pack"><div><strong>১০০ টাকা প্যাক</strong><br/><small style="color:var(--muted);">১০০ টি ভিডিও</small></div><button class="buy-btn" onclick="openPayModal('১০০ টাকা প্যাক', 100)">কিনুন</button></div>
-      <div class="pack vip"><div><strong>২০০ টাকা প্যাক ⭐</strong><br/><small style="color:var(--muted);">২০৫ টি ভিডিও</small></div><button class="buy-btn" onclick="openPayModal('২০০ টাকা প্যাক', 205)">কিনুন</button></div>
+      <div class="pack"><div><strong>৫০ টাকা প্যাক</strong><br/><small style="color:var(--muted);">৪৫ টি ভিডিও</small></div><span class="free-tag">FREE</span></div>
+      <div class="pack"><div><strong>১০০ টাকা প্যাক</strong><br/><small style="color:var(--muted);">১০০ টি ভিডিও</small></div><span class="free-tag">FREE</span></div>
+      <div class="pack vip"><div><strong>২০০ টাকা প্যাক ⭐</strong><br/><small style="color:var(--muted);">২০৫ টি ভিডিও</small></div><span class="free-tag">FREE</span></div>
     </div>
 
     <div class="checker-card">
@@ -124,16 +118,10 @@
     <footer>arfinimran-code.github.io • 01723253940 • <a href="https://t.me/+tDlA9p7mZiAyNjk1" target="_blank" rel="noopener">Telegram</a></footer>
   </div>
 
-  <div id="payModal" class="backdrop"><div class="modal">
-    <h3 id="payTitle" style="margin:0 0 8px;">প্রিমিয়াম প্যাক</h3>
-    <div class="copy-box"><span>01723253940</span><button onclick="copyNumber()" style="background:var(--red);color:#fff;border:none;border-radius:8px;padding:6px 10px;font-weight:800;cursor:pointer;">কপি</button></div>
-    <input id="txnInput" type="text" placeholder="Transaction ID লিখুন" style="width:100%;padding:11px;border-radius:11px;border:1px solid #ccc;margin-bottom:10px;" />
-    <div style="display:flex;gap:8px;"><button onclick="submitPayment()" style="flex:1;background:var(--red);color:#fff;border:none;padding:12px;border-radius:11px;font-weight:900;cursor:pointer;">যুক্ত করুন</button><button onclick="closePayModal()" style="background:#ece8e6;border:none;padding:12px 14px;border-radius:11px;font-weight:800;cursor:pointer;">বন্ধ</button></div>
-  </div></div>
-
   <script>
-    const TG_LINK = 'https://t.me/+tDlA9p7mZiAyNjk1', BKASH_NAGAD = '01723253940';
-    let activeMode = 'Zero-Drop A-to-Z Audit', selectedPack = { name: '৫০ টাকা প্যাক', credits: 45 }, lastUrl = '';
+    const OWNER_MODE = true;
+    const BKASH_NAGAD = '01723253940';
+    let activeMode = 'Zero-Drop A-to-Z Audit', lastUrl = '';
 
     function setMode(el, mode) {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -190,7 +178,7 @@
     }
 
     async function handleFile(file) {
-      if (!file) return;
+      if (!file || !OWNER_MODE) return;
       if (file.size > 500 * 1024 * 1024) return alert('সর্বোচ্চ 500MB।');
       const box = document.getElementById('outputBox');
       box.style.display = 'block';
@@ -230,10 +218,7 @@
     ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dragover'); }));
     dz.addEventListener('drop', e => { const f = e.dataTransfer?.files?.[0]; if (f) handleFile(f); });
 
-    function openPayModal(name, credits) { selectedPack = { name, credits }; document.getElementById('payTitle').textContent = `${name} (+${credits})`; document.getElementById('payModal').style.display = 'grid'; }
-    function closePayModal() { document.getElementById('payModal').style.display = 'none'; }
     function copyNumber() { navigator.clipboard?.writeText(BKASH_NAGAD); alert('কপি হয়েছে: ' + BKASH_NAGAD); }
-    function submitPayment() { const txn = document.getElementById('txnInput').value.trim(); if (txn.length < 4) return alert('সঠিক TxnID দিন।'); alert('TxnID জমা হয়েছে।'); document.getElementById('txnInput').value = ''; closePayModal(); }
     async function pasteTikTok() { try { document.getElementById('tiktokUrl').value = (await navigator.clipboard.readText()).trim(); checkTikTokQuality(); } catch { alert('ইনপুটে পেস্ট করুন।'); } }
     function checkTikTokQuality() {
       const raw = document.getElementById('tiktokUrl').value.trim(), card = document.getElementById('qualityCard');
